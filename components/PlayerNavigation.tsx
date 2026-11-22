@@ -375,6 +375,11 @@ function CrystalPill() {
 export default function PlayerNavigation() {
   const pathname = usePathname();
 
+  // The /club experience uses its own dedicated navigation.
+  if (pathname === "/club" || pathname.startsWith("/club/")) {
+    return null;
+  }
+
   return (
     <>
       <nav className="tz-crystal-nav" aria-label="Main navigation">
